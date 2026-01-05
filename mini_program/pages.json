@@ -80,15 +80,16 @@
         }
     ],
     "globalStyle": {
-        "navigationBarTextStyle": "black",
+        "navigationBarTextStyle": "white",
         "navigationBarTitleText": "社团管理",
-        "navigationBarBackgroundColor": "#F8F8F8",
-        "backgroundColor": "#F8F8F8"
+        "navigationBarBackgroundColor": "#8a2be2",
+        "backgroundColor": "#f0e6fa"
     },
     "tabBar": {
-        "color": "#333",
-        "selectedColor": "#B046F5",
-        "backgroundColor": "#FFFFFF",
+        "color": "#9370db",
+        "selectedColor": "#8a2be2",
+        "backgroundColor": "#ffffff",
+        "borderStyle": "white",
         "list": [
             {
                 "pagePath": "pages/clubs/list",

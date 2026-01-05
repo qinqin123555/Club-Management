@@ -38,15 +38,131 @@ export default {
 </script>
 
 <style>
-.page { min-height:100vh; display:flex; flex-direction:column; background:#f7f8fa; padding:0 16px }
-.header { height: 88rpx; background: #7e78ff; display:flex; align-items:center; padding:0 12px; border-bottom-left-radius:12px; border-bottom-right-radius:12px }
-.htitle { color:#fff; font-weight:600 }
-.card { width:92%; max-width:360px; margin:auto 0; background:#fff; border-radius:14px; padding:20px; box-shadow:0 8px 20px rgba(0,0,0,0.06); display:flex; flex-direction:column; align-items:center }
-.avatar { width:72px; height:72px; border-radius:50%; overflow:hidden; background:transparent }
-.avatarimg { width:100%; height:100%; border-radius:50% }
-.brand { margin:10px 0 14px 0; color:#333; font-weight:600 }
-.ipt { width:90%; border:1px solid #e6e6e6; border-radius:12px; padding:12px 16px; font-size:14px; background:#fafafa; margin:10px 0 }
-.primary { width:100%; margin-top:10px; background:#7e78ff; color:#fff; border:none; border-radius:12px; padding:3px; font-weight:600 }
-.tip { margin-top:12px; color:#666 }
-.action { color:#7e78ff }
+.page { min-height:100vh; display:flex; flex-direction:column; justify-content:center; background: linear-gradient(135deg, #f5f0ff 0%, #e6d9ff 100%); padding:0 32rpx; position: relative; overflow: hidden }
+
+/* 装饰元素 */
+.page::before {
+  content: '';
+  position: absolute;
+  top: -100rpx;
+  right: -100rpx;
+  width: 400rpx;
+  height: 400rpx;
+  background: rgba(106, 13, 173, 0.1);
+  border-radius: 50%;
+  z-index: 0;
+}
+
+.page::after {
+  content: '';
+  position: absolute;
+  bottom: -150rpx;
+  left: -150rpx;
+  width: 500rpx;
+  height: 500rpx;
+  background: rgba(138, 43, 226, 0.1);
+  border-radius: 50%;
+  z-index: 0;
+}
+
+.card {
+  width: 100%;
+  max-width: 480rpx;
+  margin: 0 auto;
+  background: white;
+  border-radius: 28px;
+  padding: 60rpx 40rpx;
+  box-shadow: 0 12px 48px rgba(106, 13, 173, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  border: 1px solid #f0e6fa;
+}
+
+.avatar {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #6a0dad 0%, #8a2be2 100%);
+  padding: 8rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 8px 24px rgba(106, 13, 173, 0.3);
+  transition: all 0.3s ease;
+}
+
+.avatar:active {
+  transform: scale(0.95);
+}
+
+.avatarimg {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: white;
+}
+
+.brand {
+  margin: 24rpx 0 60rpx 0;
+  color: #330066;
+  font-weight: 800;
+  font-size: 48rpx;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.ipt {
+  width: 100%;
+  border: 2px solid #cbb2ff;
+  border-radius: 20px;
+  padding: 24rpx 32rpx;
+  font-size: 32rpx;
+  background: white;
+  margin: 24rpx 0;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(106, 13, 173, 0.08);
+}
+
+.ipt:focus {
+  border-color: #6a0dad;
+  box-shadow: 0 0 0 6rpx rgba(106, 13, 173, 0.2);
+  transform: translateY(-2rpx);
+}
+
+.primary {
+  width: 100%;
+  margin-top: 50rpx;
+  background: linear-gradient(135deg, #6a0dad 0%, #8a2be2 100%);
+  color: white;
+  border: none;
+  border-radius: 24px;
+  padding: 28rpx;
+  font-weight: 700;
+  font-size: 36rpx;
+  box-shadow: 0 8px 32px rgba(106, 13, 173, 0.35);
+  transition: all 0.3s ease;
+}
+
+.primary:active {
+  transform: scale(0.96);
+  box-shadow: 0 4px 16px rgba(106, 13, 173, 0.25);
+}
+
+.tip {
+  margin-top: 40rpx;
+  color: #6a5acd;
+  font-size: 28rpx;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.action {
+  color: #6a0dad;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2rpx;
+  text-underline-offset: 6rpx;
+}
 </style>

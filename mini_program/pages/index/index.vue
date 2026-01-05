@@ -29,24 +29,35 @@
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
+		min-height: 100vh;
+		background: linear-gradient(135deg, #8a2be2 0%, #9370db 50%, #f0e6fa 100%);
 	}
 
 	.logo {
-		height: 200rpx;
-		width: 200rpx;
+		height: 220rpx;
+		width: 220rpx;
 		margin-top: 200rpx;
 		margin-left: auto;
 		margin-right: auto;
-		margin-bottom: 50rpx;
+		margin-bottom: 60rpx;
+		border-radius: 50%;
+		background: #fff;
+		box-shadow: 0 8px 24px rgba(138, 43, 226, 0.3);
 	}
 
 	.text-area {
 		display: flex;
 		justify-content: center;
+		padding: 20rpx 40rpx;
+		background: rgba(255, 255, 255, 0.2);
+		border-radius: 16px;
+		backdrop-filter: blur(10px);
 	}
 
 	.title {
-		font-size: 36rpx;
-		color: #8f8f94;
+		font-size: 40rpx;
+		color: #fff;
+		font-weight: 700;
+		text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 	}
 </style>

@@ -69,7 +69,7 @@ const router = createRouter({
           name: 'AnnouncementManage',
           component: () => import('@/views/announcement/index.vue'),
           meta: { title: '公告管理' }
-        }
+        },
       ]
     },
     // Add more routes here later based on sidebar items in screenshots

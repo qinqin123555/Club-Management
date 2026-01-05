@@ -43,13 +43,14 @@
       </el-form>
     </el-card>
 
-    <el-card class="table-container" shadow="never">
-      <el-table
-        v-loading="loading"
-        :data="list"
-        style="width: 100%"
-        border
-      >
+    <el-card shadow="never">
+      <div class="table-container">
+        <el-table
+          v-loading="loading"
+          :data="list"
+          style="width: 100%"
+          border
+        >
         <el-table-column type="index" label="序号" width="50" align="center" />
         <el-table-column prop="club.name" label="社团名称" min-width="120" show-overflow-tooltip />
         <el-table-column prop="user.name" label="成员姓名" width="100" />
@@ -92,6 +93,7 @@
           </template>
         </el-table-column>
       </el-table>
+      </div>
 
       <div class="pagination-container">
         <el-pagination
@@ -320,5 +322,18 @@ onMounted(() => {
   margin-top: 20px;
   display: flex;
   justify-content: flex-end;
+}
+.table-container {
+  overflow-x: auto;
+  margin: 0 0 20px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+.el-table {
+  border-radius: 8px;
+  overflow: hidden;
+  border: none;
+  width: 100%;
 }
 </style>

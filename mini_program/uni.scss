@@ -14,55 +14,74 @@
 
 /* 颜色变量 */
 
-/* 行为相关颜色 */
-$uni-color-primary: #007aff;
-$uni-color-success: #4cd964;
-$uni-color-warning: #f0ad4e;
-$uni-color-error: #dd524d;
+/* 行为相关颜色 - 更深的紫色调 */
+$uni-color-primary: #6a0dad;
+$uni-color-success: #8a2be2;
+$uni-color-warning: #da70d6;
+$uni-color-error: #c71585;
 
 /* 文字基本颜色 */
-$uni-text-color:#333;//基本色
-$uni-text-color-inverse:#fff;//反色
-$uni-text-color-grey:#999;//辅助灰色，如加载更多的提示信息
-$uni-text-color-placeholder: #808080;
-$uni-text-color-disable:#c0c0c0;
+$uni-text-color:#330066;//更深的基本色
+$uni-text-color-inverse:#ffffff;//反色
+$uni-text-color-grey:#6a5acd;//更深的辅助灰色
+$uni-text-color-placeholder: #9370db;
+$uni-text-color-disable:#dda0dd;
 
 /* 背景颜色 */
 $uni-bg-color:#ffffff;
-$uni-bg-color-grey:#f8f8f8;
-$uni-bg-color-hover:#f1f1f1;//点击状态颜色
-$uni-bg-color-mask:rgba(0, 0, 0, 0.4);//遮罩颜色
+$uni-bg-color-grey:#f5f0ff;//更浅的紫色背景
+$uni-bg-color-light:#f8f4ff;
+$uni-bg-color-hover:#e6d9ff;//更深的点击状态颜色
+$uni-bg-color-mask:rgba(106, 13, 173, 0.5);//更深的遮罩颜色
 
 /* 边框颜色 */
-$uni-border-color:#c8c7cc;
+$uni-border-color:#cbb2ff;
+$uni-border-color-light:#e6d9ff;
+$uni-border-color-dark:#9370db;
 
-/* 尺寸变量 */
+/* 尺寸变量 - 更大的圆角和更宽松的间距 */
 
 /* 文字尺寸 */
 $uni-font-size-sm:12px;
 $uni-font-size-base:14px;
 $uni-font-size-lg:16px;
+$uni-font-size-xl:18px;
+$uni-font-size-xxl:20px;
 
 /* 图片尺寸 */
 $uni-img-size-sm:20px;
 $uni-img-size-base:26px;
 $uni-img-size-lg:40px;
+$uni-img-size-xl:60px;
 
-/* Border Radius */
-$uni-border-radius-sm: 2px;
-$uni-border-radius-base: 3px;
-$uni-border-radius-lg: 6px;
+/* Border Radius - 更大的圆角 */
+$uni-border-radius-sm: 6px;
+$uni-border-radius-base: 12px;
+$uni-border-radius-lg: 20px;
+$uni-border-radius-xl: 28px;
 $uni-border-radius-circle: 50%;
 
-/* 水平间距 */
-$uni-spacing-row-sm: 5px;
-$uni-spacing-row-base: 10px;
-$uni-spacing-row-lg: 15px;
+/* 水平间距 - 更宽松的间距 */
+$uni-spacing-row-sm: 8px;
+$uni-spacing-row-base: 16px;
+$uni-spacing-row-lg: 24px;
+$uni-spacing-row-xl: 32px;
 
-/* 垂直间距 */
-$uni-spacing-col-sm: 4px;
-$uni-spacing-col-base: 8px;
-$uni-spacing-col-lg: 12px;
+/* 垂直间距 - 更宽松的间距 */
+$uni-spacing-col-sm: 6px;
+$uni-spacing-col-base: 12px;
+$uni-spacing-col-lg: 20px;
+$uni-spacing-col-xl: 28px;
+
+/* 阴影效果 */
+$uni-shadow-sm: 0 2px 8px rgba(106, 13, 173, 0.1);
+$uni-shadow-base: 0 4px 16px rgba(106, 13, 173, 0.15);
+$uni-shadow-lg: 0 8px 32px rgba(106, 13, 173, 0.2);
+
+/* 渐变效果 */
+$uni-gradient-primary: linear-gradient(135deg, #6a0dad 0%, #8a2be2 100%);
+$uni-gradient-success: linear-gradient(135deg, #8a2be2 0%, #9370db 100%);
+$uni-gradient-warning: linear-gradient(135deg, #da70d6 0%, #e6a8d7 100%);
 
 /* 透明度 */
 $uni-opacity-disabled: 0.3; // 组件禁用态的透明度

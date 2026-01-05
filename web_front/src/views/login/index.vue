@@ -1,16 +1,13 @@
 <template>
   <div class="login-container">
-    <div class="login-content">
-      <div class="login-left">
-        <div class="login-info">
-          <h2>高校社团管理系统</h2>
-          <p>高效便捷的社团管理平台</p>
-        </div>
+    <div class="login-wrapper">
+      <div class="login-logo">
+        <h2>高校社团管理系统</h2>
+        <p>高效便捷的社团管理平台</p>
       </div>
-      <div class="login-right">
-        <div class="login-form-box">
-          <div class="title">欢迎登录</div>
-          <el-form :model="loginForm" :rules="rules" ref="loginFormRef" size="large" class="login-form">
+      <div class="login-form-box">
+        <div class="title">欢迎登录</div>
+        <el-form :model="loginForm" :rules="rules" ref="loginFormRef" size="large" class="login-form">
             <el-form-item prop="account">
               <el-input v-model="loginForm.account" placeholder="用户名/学号" :prefix-icon="User" />
             </el-form-item>
@@ -55,7 +52,6 @@
           </el-form>
         </div>
       </div>
-    </div>
     <el-dialog v-model="registerDialogVisible" title="社团注册" width="500px">
       <el-form :model="registerForm" :rules="registerRules" ref="registerFormRef" label-width="80px">
         <div class="logo-upload-container">
@@ -217,27 +213,39 @@ const generateCaptcha = () => {
   // Clear canvas
   ctx.clearRect(0, 0, width, height)
   
-  // Draw background (flower pattern simulation)
-  // Random circles/petals
-  for(let i = 0; i < 7; i++) {
-    ctx.beginPath()
-    ctx.arc(
-      Math.random() * width, 
-      Math.random() * height, 
-      Math.random() * 20 + 10, 
-      0, 
-      2 * Math.PI
-    )
-    ctx.fillStyle = `rgba(${Math.random()*255}, ${Math.random()*255}, ${Math.random()*255}, 0.2)`
-    ctx.fill()
-  }
+  // Draw background with subtle gradient that matches the UI theme
+  const bgGradient = ctx.createLinearGradient(0, 0, width, height)
+  bgGradient.addColorStop(0, '#f8fafc')
+  bgGradient.addColorStop(1, '#f1f5f9')
+  ctx.fillStyle = bgGradient
+  ctx.fillRect(0, 0, width, height)
   
-  // Draw random lines (interference)
-  for(let i = 0; i < 5; i++) {
+  // Draw subtle noise pattern instead of random dots
+  const imageData = ctx.createImageData(width, height)
+  const data = imageData.data
+  for (let i = 0; i < data.length; i += 4) {
+    if (Math.random() > 0.95) {
+      const value = Math.floor(Math.random() * 30) + 200
+      data[i] = value     // R
+      data[i + 1] = value // G
+      data[i + 2] = value // B
+      data[i + 3] = 255   // A
+    }
+  }
+  ctx.putImageData(imageData, 0, 0)
+  
+  // Draw elegant curved lines (interference)
+  for(let i = 0; i < 2; i++) {
     ctx.beginPath()
-    ctx.moveTo(Math.random() * width, Math.random() * height)
-    ctx.lineTo(Math.random() * width, Math.random() * height)
-    ctx.strokeStyle = `rgba(${Math.random()*255}, ${Math.random()*255}, ${Math.random()*255}, 0.5)`
+    ctx.moveTo(Math.random() * width * 0.3, Math.random() * height)
+    ctx.bezierCurveTo(
+      Math.random() * width * 0.5 + width * 0.25, Math.random() * height * 0.3,
+      Math.random() * width * 0.5 + width * 0.25, Math.random() * height * 0.7,
+      Math.random() * width * 0.3 + width * 0.7, Math.random() * height
+    )
+    ctx.lineWidth = Math.random() * 1.5 + 0.5
+    const lineColor = Math.random() > 0.5 ? '#cbd5e0' : '#e2e8f0'
+    ctx.strokeStyle = lineColor
     ctx.stroke()
   }
 
@@ -249,19 +257,36 @@ const generateCaptcha = () => {
   }
   generatedCode.value = code
 
-  // Draw code
-  ctx.font = 'bold 24px Arial'
+  // Define theme colors that match the login page gradient
+  const textColors = ['#667eea', '#764ba2', '#4a5568', '#2d3748']
+
+  // Draw code with enhanced styling
   ctx.textBaseline = 'middle'
   for(let i = 0; i < 4; i++) {
-    const x = (width / 4) * i + 10
+    const x = (width / 4) * i + 18
     const y = height / 2
-    const deg = Math.random() * 30 * Math.PI / 180 // rotation
+    const deg = Math.random() * 20 * Math.PI / 180 // rotation
     const sign = Math.random() > 0.5 ? 1 : -1
     
     ctx.save()
     ctx.translate(x, y)
     ctx.rotate(deg * sign)
-    ctx.fillStyle = `rgb(${Math.random()*150}, ${Math.random()*150}, ${Math.random()*150})` // darker color for text
+    
+    // Random font size and style
+    const fontSize = Math.random() * 4 + 22
+    const fontWeight = Math.random() > 0.7 ? 'bold' : 'normal'
+    ctx.font = `${fontWeight} ${fontSize}px 'Segoe UI', Arial, sans-serif`
+    
+    // Add subtle text shadow for better readability
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.1)'
+    ctx.shadowBlur = 2
+    ctx.shadowOffsetX = 1
+    ctx.shadowOffsetY = 1
+    
+    // Random text color from theme
+    const colorIndex = Math.floor(Math.random() * textColors.length)
+    ctx.fillStyle = textColors[colorIndex]
+    
     ctx.fillText(code[i], 0, 0)
     ctx.restore()
   }
@@ -312,77 +337,136 @@ const handleLogin = async () => {
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: #f0f2f5;
-  background-image: url('https://gw.alipayobjects.com/zos/rmsportal/TVYTbAXWheQpRcWDaDMu.svg'); 
-  background-repeat: no-repeat;
-  background-position: center 110px;
-  background-size: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background-size: cover;
+  background-position: center;
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.login-content {
+.login-wrapper {
   display: flex;
-  width: 900px;
-  height: 500px;
-  background: white;
-  border-radius: 10px;
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
-  overflow: hidden;
-}
-
-.login-left {
-  flex: 1;
-  background: linear-gradient(135deg, #304156 0%, #1f2d3d 100%);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: white;
   flex-direction: column;
-}
-
-.login-info h2 {
-  font-size: 28px;
-  margin-bottom: 20px;
-}
-
-.login-info p {
-  font-size: 16px;
-  opacity: 0.8;
-}
-
-.login-right {
-  flex: 1;
-  display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 480px;
+  padding: 20px;
+}
+
+.login-logo {
+  text-align: center;
+  color: white;
+  margin-bottom: 40px;
+}
+
+.login-logo h2 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.login-logo p {
+  font-size: 16px;
+  opacity: 0.9;
+  font-weight: 400;
 }
 
 .login-form-box {
-  width: 320px;
+  width: 100%;
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
 }
 
 .title {
-  font-size: 24px;
-  font-weight: bold;
+  font-size: 28px;
+  font-weight: 700;
   text-align: center;
-  margin-bottom: 30px;
-  color: #333;
+  margin-bottom: 35px;
+  color: #2d3748;
+}
+
+.login-form :deep(.el-form-item) {
+  margin-bottom: 25px;
+}
+
+.login-form :deep(.el-input) {
+  --el-input-bg-color: #f7fafc;
+  border-radius: 12px;
+  border: 2px solid #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+.login-form :deep(.el-input:hover) {
+  border-color: #cbd5e0;
+}
+
+.login-form :deep(.el-input__inner) {
+  height: 50px;
+  border-radius: 10px;
+  font-size: 16px;
+  padding: 0 16px;
+  background-color: #f7fafc;
+}
+
+.login-form :deep(.el-input.is-focus .el-input__inner) {
+  border-color: #667eea;
+  background-color: white;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
 }
 
 .login-btn {
   width: 100%;
+  height: 50px;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+}
+
+.login-btn:active {
+  transform: translateY(0);
 }
 
 .form-options {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  margin-bottom: 25px;
+}
+
+.form-options :deep(.el-checkbox__label) {
+  font-size: 14px;
+  color: #718096;
+}
+
+.register-link {
+  color: #667eea;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.register-link:hover {
+  color: #5a67d8;
+  text-decoration: underline;
 }
 
 .captcha-box {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
 }
 
@@ -391,56 +475,243 @@ const handleLogin = async () => {
 }
 
 .captcha-img {
-  height: 40px;
+  height: 50px;
   cursor: pointer;
-  border: 1px solid #dcdfe6;
-  border-radius: 4px;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  transition: all 0.3s ease;
 }
 
-.register-link {
-  color: #409eff;
-  cursor: pointer;
-  font-size: 14px;
+.captcha-img:hover {
+  border-color: #cbd5e0;
+}
+
+/* Register Dialog Styles */
+/* Dialog container styling */
+:deep(.el-dialog) {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+:deep(.el-dialog__header) {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 25px 30px;
+  margin: 0;
+}
+
+:deep(.el-dialog__title) {
+  color: white;
+  font-size: 24px;
+  font-weight: 700;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+:deep(.el-dialog__headerbtn) {
+  top: 25px;
+  right: 25px;
+}
+
+:deep(.el-dialog__headerbtn .el-dialog__close) {
+  color: white;
+  font-size: 20px;
+  transition: all 0.3s ease;
+}
+
+:deep(.el-dialog__headerbtn .el-dialog__close:hover) {
+  color: rgba(255, 255, 255, 0.8);
+  transform: scale(1.1);
+}
+
+:deep(.el-dialog__body) {
+  padding: 30px;
 }
 
 .logo-upload-container {
   display: flex;
   justify-content: center;
-  margin-bottom: 20px;
+  margin-bottom: 25px;
 }
+
 .avatar-uploader :deep(.el-upload) {
-  border: 1px dashed var(--el-border-color);
-  border-radius: 8px;
+  border: 2px dashed #e2e8f0;
+  border-radius: 16px;
   cursor: pointer;
   position: relative;
   overflow: hidden;
-  transition: var(--el-transition-duration-fast);
-  background-color: #f5f7fa;
+  transition: all 0.3s ease;
+  background-color: #f7fafc;
 }
+
 .avatar-uploader :deep(.el-upload:hover) {
-  border-color: var(--el-color-primary);
+  border-color: #667eea;
+  background-color: #f0f4ff;
+  transform: translateY(-2px);
 }
+
 .upload-placeholder {
-  width: 120px;
-  height: 120px;
+  width: 140px;
+  height: 140px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  color: #8c939d;
-  background-color: #f5f7fa;
+  color: #718096;
+  background-color: #f7fafc;
 }
+
 .avatar-uploader-icon {
-  font-size: 28px;
-  margin-bottom: 8px;
+  font-size: 32px;
+  margin-bottom: 10px;
+  color: #a0aec0;
 }
+
 .upload-text {
-  font-size: 12px;
+  font-size: 14px;
+  font-weight: 500;
 }
+
 .avatar {
-  width: 120px;
-  height: 120px;
+  width: 140px;
+  height: 140px;
   display: block;
-  border-radius: 8px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+/* Form elements in dialog */
+:deep(.el-form-item) {
+  margin-bottom: 20px;
+}
+
+:deep(.el-form-item__label) {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+:deep(.el-input) {
+  --el-input-bg-color: #f7fafc;
+  border-radius: 12px;
+  border: 2px solid #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+:deep(.el-input:hover) {
+  border-color: #cbd5e0;
+}
+
+:deep(.el-input__inner) {
+  height: 45px;
+  border-radius: 10px;
+  font-size: 15px;
+  padding: 0 16px;
+  background-color: #f7fafc;
+}
+
+:deep(.el-input.is-focus .el-input__inner) {
+  border-color: #667eea;
+  background-color: white;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+:deep(.el-select) {
+  --el-select-input-bg-color: #f7fafc;
+  border-radius: 12px;
+  border: 2px solid #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+:deep(.el-select:hover) {
+  border-color: #cbd5e0;
+}
+
+:deep(.el-select .el-input__inner) {
+  background-color: #f7fafc;
+}
+
+:deep(.el-select.is-focus .el-input__wrapper) {
+  border-color: #667eea;
+  background-color: white;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+:deep(.el-textarea) {
+  --el-textarea-bg-color: #f7fafc;
+  border-radius: 12px;
+  border: 2px solid #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+:deep(.el-textarea:hover) {
+  border-color: #cbd5e0;
+}
+
+:deep(.el-textarea__inner) {
+  border-radius: 10px;
+  background-color: #f7fafc;
+  font-size: 15px;
+  padding: 12px 16px;
+}
+
+:deep(.el-textarea.is-focus .el-textarea__inner) {
+  border-color: #667eea;
+  background-color: white;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* Dialog footer buttons */
+:deep(.el-dialog__footer) {
+  padding: 20px 30px 30px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  background-color: #fafbfc;
+  border-top: 1px solid #f1f5f9;
+}
+
+:deep(.el-dialog__footer .el-button) {
+  height: 45px;
+  padding: 0 25px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+:deep(.el-dialog__footer .el-button--primary) {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+}
+
+:deep(.el-dialog__footer .el-button--primary:hover) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+}
+
+:deep(.el-dialog__footer .el-button--default) {
+  border: 2px solid #e2e8f0;
+  background-color: white;
+  color: #718096;
+}
+
+:deep(.el-dialog__footer .el-button--default:hover) {
+  border-color: #cbd5e0;
+  color: #4a5568;
+  background-color: #f7fafc;
+}
+
+/* Divider styling */
+:deep(.el-divider) {
+  margin: 25px 0;
+  border-color: #e2e8f0;
+}
+
+:deep(.el-divider__text) {
+  color: #718096;
+  font-size: 14px;
+  font-weight: 600;
+  background-color: white;
+  padding: 0 20px;
 }
 </style>

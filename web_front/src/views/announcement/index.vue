@@ -14,23 +14,25 @@
         <el-button type="primary" @click="handleAdd" :disabled="!currentClubId">发布公告</el-button>
       </div>
 
-      <el-table v-loading="loading" :data="list" border style="width: 100%; margin-top: 20px;">
-        <el-table-column prop="title" label="标题" min-width="150" show-overflow-tooltip />
-        <el-table-column prop="content" label="内容" min-width="200" show-overflow-tooltip />
-        <el-table-column prop="scope" label="范围" width="100" align="center">
-          <template #default="scope">
-            <el-tag :type="scope.row.scope === 'public' ? 'success' : 'info'">
-              {{ scope.row.scope === 'public' ? '公开' : '内部' }}
-            </el-tag>
-          </template>
-        </el-table-column>
-        <el-table-column label="操作" width="180" align="center" fixed="right">
-          <template #default="scope">
-            <el-button type="primary" link @click="handleEdit(scope.row)">修改</el-button>
-            <el-button type="danger" link @click="handleDelete(scope.row)">删除</el-button>
-          </template>
-        </el-table-column>
-      </el-table>
+      <div class="table-container">
+        <el-table v-loading="loading" :data="list" border style="width: 100%; margin-top: 20px;">
+          <el-table-column prop="title" label="标题" min-width="150" show-overflow-tooltip />
+          <el-table-column prop="content" label="内容" min-width="200" show-overflow-tooltip />
+          <el-table-column prop="scope" label="范围" width="100" align="center">
+            <template #default="scope">
+              <el-tag :type="scope.row.scope === 'public' ? 'success' : 'info'">
+                {{ scope.row.scope === 'public' ? '公开' : '内部' }}
+              </el-tag>
+            </template>
+          </el-table-column>
+          <el-table-column label="操作" width="180" align="center" fixed="right">
+            <template #default="scope">
+              <el-button type="primary" link @click="handleEdit(scope.row)">修改</el-button>
+              <el-button type="danger" link @click="handleDelete(scope.row)">删除</el-button>
+            </template>
+          </el-table-column>
+        </el-table>
+      </div>
 
       <div class="pagination-container">
         <el-pagination
@@ -201,5 +203,18 @@ onMounted(() => {
   margin-top: 20px;
   display: flex;
   justify-content: flex-end;
+}
+.table-container {
+  overflow-x: auto;
+  margin: 0 0 20px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+.el-table {
+  border-radius: 8px;
+  overflow: hidden;
+  border: none;
+  width: 100%;
 }
 </style>
